@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show Photos on Text</title>
+    <style>
+        #imageContainer img {
+            width: 200px;
+            margin: 10px;
+            display: none; /* hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+<h2>Type "honey" to see photos</h2>
+
+<textarea id="textInput" rows="4" cols="40" placeholder="Type here..."></textarea>
+
+<div id="imageContainer">
+    <!-- ADD YOUR PHOTOS HERE -->
+    <img src="H1.jpeg" id="img1">
+    <img src="H2.jpeg" id="img2">
+    <img src="H3.jpeg" id="img3">
+</div>
+
+<script>
+    const textInput = document.getElementById("textInput");
+    const images = document.querySelectorAll("#imageContainer img");
+
+    textInput.addEventListener("input", function() {
+        const value = textInput.value.toLowerCase();
+
+        if (value.includes("honey")) {
+            images.forEach(img => img.style.display = "inline-block");
+        } else {
+            images.forEach(img => img.style.display = "none");
+        }
+    });
+</script>
+
+</body>
+</html>
